@@ -1,0 +1,1 @@
+console.log(javascript 가 연결되었습니다.console)
