@@ -51,8 +51,6 @@ section {
 footer {
     padding-top: 32px;
     padding-bottom: 32px;
-    padding-left: 24px;
-    padding-right: 24px;
 }
 
 nav {
@@ -66,6 +64,8 @@ nav a {
     color: #5b5870;
     font-weight: 700;
     text-decoration: none;
+    border-radius: 6px;
+    padding: 2px 4px;
 }
 
 nav a:hover {
@@ -105,6 +105,22 @@ p {
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
     margin-top: 24px;
     margin-bottom: 24px;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-top: 20px;
+}
+
+.hero-link-btn {
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 0;
 }
 
 .features-list {
@@ -249,6 +265,22 @@ p {
     transition: background-color 0.3s, border-color 0.3s;
 }
 
+.error-text {
+    color: #c62828;
+    font-weight: 700;
+    font-size: 15px;
+    min-height: 22px;
+    margin: 8px 0;
+}
+
+.action-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-top: 12px;
+}
+
 .save-btn {
     background-color: #e06b50;
     color: white;
@@ -258,7 +290,6 @@ p {
     cursor: pointer;
     font-weight: 700;
     font-size: 16px;
-    margin-top: 10px;
     transition: background-color 0.2s;
 }
 
@@ -285,22 +316,39 @@ p {
 .edit-btn {
     background-color: #5c8a67;
     color: white;
-    padding: 8px 16px;
+    padding: 12px 18px;
     border: none;
-    border-radius: 8px;
+    border-radius: 10px;
     cursor: pointer;
     font-weight: 700;
-    margin-top: 12px;
+    font-size: 16px;
+    transition: background-color 0.2s;
 }
 
 .edit-btn:hover {
     background-color: #496e52;
 }
 
+.worldcup-round-title {
+    font-weight: bold;
+    color: #e06b50;
+}
+
+.winner-highlight {
+    font-size: 26px;
+    font-weight: bold;
+    color: #e06b50;
+    margin: 16px 0;
+}
+
+.close-section-btn {
+    margin-top: 24px;
+}
+
 .worldcup-arena {
     display: flex;
     justify-content: center;
-    align-items: center;
+    align-items: stretch;
     gap: 20px;
     margin-top: 24px;
     flex-wrap: wrap;
@@ -308,27 +356,30 @@ p {
 
 .worldcup-arena .food-card {
     flex: 1;
-    min-width: 200px;
-    max-width: 300px;
+    min-width: 220px;
+    max-width: 340px;
     background-color: #fffaf0;
     border: 2px solid #f2ded5;
     border-radius: 12px;
     padding: 24px;
-    cursor: pointer;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
     transition: transform 0.2s, border-color 0.2s, background-color 0.3s;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    align-items: center;
     text-align: center;
 }
 
 .worldcup-arena .food-card:hover {
-    transform: translateY(-5px);
+    transform: translateY(-4px);
     border-color: #e06b50;
 }
 
 .vs-badge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
     font-size: 24px;
     font-weight: 800;
     color: #e06b50;
@@ -342,11 +393,25 @@ p {
     border-radius: 10px;
     cursor: pointer;
     font-weight: 700;
+    font-size: 16px;
     transition: background-color 0.2s;
 }
 
 .cancel-btn:hover {
     background-color: #d6cfc5;
+}
+
+.review-form {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.review-list {
+    padding-left: 20px;
+    margin: 8px 0 0;
 }
 
 .subscribe-card {
@@ -384,10 +449,13 @@ input[type="checkbox"] {
     padding: 0;
 }
 
-input:focus,
-select:focus {
-    outline: 2px solid #e06b50;
-    outline-offset: 1px;
+/* 키보드 Tab 탐색 시 초점 표시 */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 3px solid #e06b50;
+    outline-offset: 2px;
 }
 
 #subscribe-message {
@@ -421,7 +489,8 @@ body.dark-theme h3,
 body.dark-theme .event-card h3,
 body.dark-theme .pref-group label,
 body.dark-theme .checkbox-group label,
-body.dark-theme .steps-list li strong {
+body.dark-theme .steps-list li strong,
+body.dark-theme .review-form label {
     color: #f4f4f5;
 }
 
@@ -437,6 +506,10 @@ body.dark-theme #subscribe-message {
 
 body.dark-theme nav a:hover {
     color: #ff8b71;
+}
+
+body.dark-theme .error-text {
+    color: #fca5a5;
 }
 
 body.dark-theme .feature-card,
@@ -485,6 +558,7 @@ body.dark-theme #subscribe-message.is-success {
     color: #86efac;
 }
 
+/* 390px 이하 작은 화면 대응 */
 @media (max-width: 768px) {
     body {
         font-size: 16px;
@@ -510,9 +584,14 @@ body.dark-theme #subscribe-message.is-success {
         gap: 16px;
     }
 
-    .theme-toggle-btn {
+    .theme-toggle-btn,
+    .hero-actions .save-btn,
+    .hero-actions .cancel-btn,
+    .action-row .save-btn,
+    .action-row .edit-btn,
+    .action-row .cancel-btn,
+    .close-section-btn {
         width: 100%;
-        padding: 12px;
     }
 
     .features-list,

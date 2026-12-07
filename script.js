@@ -10,6 +10,7 @@ function applyTheme(theme) {
     document.body.classList.toggle("dark-theme", isDark);
     if (themeToggleBtn) {
         themeToggleBtn.textContent = isDark ? "☀️ 라이트모드" : "🌙 다크모드";
+        themeToggleBtn.setAttribute("aria-pressed", String(isDark));
     }
 }
 
@@ -88,83 +89,107 @@ if (emailInput) {
     emailInput.addEventListener("input", resetSubscribeButtonIfEdited);
 }
 
-// --- 취향 설정 인라인 영역 및 덮어쓰기 기능 ---
+// --- 취향 설정 영역 및 덮어쓰기 기능 ---
 const btnPreference = document.querySelector("#btn-preference");
 const preferenceSection = document.querySelector("#preference-section");
 const preferenceForm = document.querySelector("#preference-form");
 const preferenceResult = document.querySelector("#preference-result");
+const preferenceError = document.querySelector("#preference-error");
 const resultText = document.querySelector("#result-text");
 const btnEditPref = document.querySelector("#btn-edit-pref");
+const closePreference = document.querySelector("#close-preference");
+const btnPrefToWorldcup = document.querySelector("#btn-pref-to-worldcup");
 
 let savedPreferences = {
     categories: [],
     spicyLevel: "보통맛"
 };
 
-if (btnPreference && preferenceSection) {
-    btnPreference.addEventListener("click", () => {
-        preferenceSection.style.display = "block";
-        preferenceSection.scrollIntoView({ behavior: "smooth" });
-    });
-
-    if (preferenceForm) {
-        preferenceForm.addEventListener("submit", (event) => {
-            event.preventDefault();
-
-            const selectedCategories = Array.from(
-                document.querySelectorAll('input[name="category"]:checked')
-            ).map((el) => el.value);
-
-            const spicySelect = document.querySelector("#spicy-level");
-            const spicyLevel = spicySelect ? spicySelect.value : "보통맛";
-
-            if (selectedCategories.length === 0) {
-                if (resultText) {
-                    preferenceResult.style.display = "block";
-                    resultText.innerHTML = `<span style="color:#e06b50; font-weight:bold;">⚠️ 선호하는 카테고리를 최소 1개 이상 선택해주세요!</span>`;
-                }
-                const firstCheckbox = document.querySelector('input[name="category"]');
-                if (firstCheckbox) firstCheckbox.focus();
-                return;
-            }
-
-            savedPreferences = {
-                categories: selectedCategories,
-                spicyLevel
-            };
-
-            if (resultText) {
-                resultText.innerHTML = `• <strong>선호 카테고리:</strong> ${selectedCategories.join(", ")}<br>• <strong>매운맛:</strong> ${spicyLevel}`;
-            }
-
-            preferenceForm.style.display = "none";
-            if (preferenceResult) {
-                preferenceResult.style.display = "block";
-            }
-
-            btnPreference.textContent = "취향 설정 완료 ✔ (수정 가능)";
-            btnPreference.style.backgroundColor = "#5c8a67";
-        });
-    }
-
-    if (btnEditPref) {
-        btnEditPref.addEventListener("click", () => {
-            // 기존 선택값(체크박스, 매운맛)을 그대로 유지한 채 폼만 다시 표시
-            document.querySelectorAll('input[name="category"]').forEach((el) => {
-                el.checked = savedPreferences.categories.includes(el.value);
-            });
-            const spicySelect = document.querySelector("#spicy-level");
-            if (spicySelect && savedPreferences.spicyLevel) {
-                spicySelect.value = savedPreferences.spicyLevel;
-            }
-
-            if (preferenceResult) preferenceResult.style.display = "none";
-            if (preferenceForm) preferenceForm.style.display = "block";
-        });
-    }
+function openPreferenceSection() {
+    if (!preferenceSection) return;
+    preferenceSection.style.display = "block";
+    preferenceSection.scrollIntoView({ behavior: "smooth" });
+    if (preferenceError) preferenceError.textContent = "";
+    const firstCheckbox = document.querySelector('input[name="category"]');
+    if (firstCheckbox) firstCheckbox.focus();
 }
 
-// --- 점심 메뉴 월드컵 기능 (대표 과업 + 결과 후 다음 행동 연결) ---
+if (btnPreference) {
+    btnPreference.addEventListener("click", openPreferenceSection);
+}
+
+if (closePreference && preferenceSection) {
+    closePreference.addEventListener("click", () => {
+        preferenceSection.style.display = "none";
+        if (btnPreference) btnPreference.focus();
+    });
+}
+
+if (preferenceForm) {
+    preferenceForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+
+        const selectedCategories = Array.from(
+            document.querySelectorAll('input[name="category"]:checked')
+        ).map((el) => el.value);
+
+        const spicySelect = document.querySelector("#spicy-level");
+        const spicyLevel = spicySelect ? spicySelect.value : "보통맛";
+
+        if (selectedCategories.length === 0) {
+            if (preferenceError) {
+                preferenceError.textContent = "선호하는 카테고리를 최소 1개 이상 선택해주세요!";
+            }
+            const firstCheckbox = document.querySelector('input[name="category"]');
+            if (firstCheckbox) firstCheckbox.focus();
+            return;
+        }
+
+        if (preferenceError) preferenceError.textContent = "";
+        savedPreferences = {
+            categories: selectedCategories,
+            spicyLevel
+        };
+
+        if (resultText) {
+            resultText.innerHTML = `• <strong>선호 카테고리:</strong> ${selectedCategories.join(", ")}<br>• <strong>매운맛:</strong> ${spicyLevel}`;
+        }
+
+        preferenceForm.style.display = "none";
+        if (preferenceResult) {
+            preferenceResult.style.display = "block";
+        }
+        if (btnEditPref) {
+            btnEditPref.focus();
+        }
+
+        if (btnPreference) {
+            btnPreference.textContent = "취향 설정 완료 ✔ (수정 가능)";
+            btnPreference.style.backgroundColor = "#5c8a67";
+        }
+    });
+}
+
+if (btnEditPref) {
+    btnEditPref.addEventListener("click", () => {
+        document.querySelectorAll('input[name="category"]').forEach((el) => {
+            el.checked = savedPreferences.categories.includes(el.value);
+        });
+        const spicySelect = document.querySelector("#spicy-level");
+        if (spicySelect && savedPreferences.spicyLevel) {
+            spicySelect.value = savedPreferences.spicyLevel;
+        }
+        if (preferenceError) preferenceError.textContent = "";
+
+        if (preferenceResult) preferenceResult.style.display = "none";
+        if (preferenceForm) preferenceForm.style.display = "block";
+
+        const firstCheckbox = document.querySelector('input[name="category"]');
+        if (firstCheckbox) firstCheckbox.focus();
+    });
+}
+
+// --- 점심 메뉴 월드컵 기능 ---
 const btnWorldcup = document.querySelector("#btn-worldcup");
 const worldcupSection = document.querySelector("#worldcup-section");
 const closeWorldcup = document.querySelector("#close-worldcup");
@@ -173,8 +198,12 @@ const worldcupResult = document.querySelector("#worldcup-result");
 const worldcupRoundTitle = document.querySelector("#worldcup-round-title");
 const foodName1 = document.querySelector("#food-name-1");
 const foodName2 = document.querySelector("#food-name-2");
+const btnPick1 = document.querySelector("#btn-pick-1");
+const btnPick2 = document.querySelector("#btn-pick-2");
 const winnerText = document.querySelector("#winner-text");
 const btnRestartWorldcup = document.querySelector("#btn-restart-worldcup");
+const btnWinnerToReview = document.querySelector("#btn-winner-to-review");
+const btnWinnerToPref = document.querySelector("#btn-winner-to-pref");
 
 const foodPoolByCategory = {
     한식: ["제육볶음 🍱", "김치찌개 🍲", "된장찌개 🥣", "비빔밥 🥗"],
@@ -191,6 +220,7 @@ const initialFoods = [
 let currentCandidates = [];
 let nextRoundCandidates = [];
 let matchIndex = 0;
+let lastWinnerFood = "";
 
 function buildWorldcupCandidates() {
     if (savedPreferences.categories.length > 0) {
@@ -210,68 +240,17 @@ function buildWorldcupCandidates() {
     return [...initialFoods].sort(() => Math.random() - 0.5);
 }
 
-function ensureWorldcupNextActions() {
-    if (!worldcupResult || document.querySelector("#worldcup-next-actions")) return;
-
-    const actionsWrap = document.createElement("div");
-    actionsWrap.id = "worldcup-next-actions";
-    actionsWrap.style.marginTop = "12px";
-    actionsWrap.style.display = "flex";
-    actionsWrap.style.gap = "8px";
-    actionsWrap.style.justifyContent = "center";
-    actionsWrap.style.flexWrap = "wrap";
-
-    const goPrefBtn = document.createElement("button");
-    goPrefBtn.type = "button";
-    goPrefBtn.className = "edit-btn";
-    goPrefBtn.textContent = "취향 설정으로 이동";
-    goPrefBtn.addEventListener("click", () => {
-        if (preferenceSection) {
-            preferenceSection.style.display = "block";
-            preferenceSection.scrollIntoView({ behavior: "smooth" });
-        }
-    });
-
-    const hideBtn = document.createElement("button");
-    hideBtn.type = "button";
-    hideBtn.className = "cancel-btn";
-    hideBtn.textContent = "월드컵 접어두기";
-    hideBtn.addEventListener("click", () => {
-        if (worldcupSection) worldcupSection.style.display = "none";
-    });
-
-    actionsWrap.appendChild(goPrefBtn);
-    actionsWrap.appendChild(hideBtn);
-    worldcupResult.appendChild(actionsWrap);
-}
-
-if (btnWorldcup && worldcupSection) {
-    btnWorldcup.addEventListener("click", () => {
-        worldcupSection.style.display = "block";
-        worldcupSection.scrollIntoView({ behavior: "smooth" });
-        startWorldcup();
-    });
-
-    if (closeWorldcup) {
-        closeWorldcup.addEventListener("click", () => {
-            worldcupSection.style.display = "none";
-        });
-    }
-
-    if (btnRestartWorldcup) {
-        btnRestartWorldcup.addEventListener("click", () => {
-            startWorldcup();
-        });
-    }
-}
-
 function startWorldcup() {
+    if (!worldcupSection) return;
+    worldcupSection.style.display = "block";
     currentCandidates = buildWorldcupCandidates();
     nextRoundCandidates = [];
     matchIndex = 0;
+    lastWinnerFood = "";
     if (worldcupArena) worldcupArena.style.display = "flex";
     if (worldcupResult) worldcupResult.style.display = "none";
     loadNextMatch();
+    if (btnPick1) btnPick1.focus();
 }
 
 function loadNextMatch() {
@@ -290,16 +269,17 @@ function loadNextMatch() {
         if (foodName1) foodName1.textContent = currentCandidates[matchIndex];
         if (foodName2) foodName2.textContent = currentCandidates[matchIndex + 1];
     } else if (nextRoundCandidates.length === 1) {
+        lastWinnerFood = nextRoundCandidates[0];
         if (worldcupArena) worldcupArena.style.display = "none";
-        if (worldcupResult) {
-            worldcupResult.style.display = "block";
-            ensureWorldcupNextActions();
-        }
+        if (worldcupResult) worldcupResult.style.display = "block";
         if (worldcupRoundTitle) {
             worldcupRoundTitle.textContent = "🏆 오늘의 점심 메뉴 선정 완료!";
         }
         if (winnerText) {
-            winnerText.textContent = `${nextRoundCandidates[0]} (으)로 결정되었습니다!`;
+            winnerText.textContent = `${lastWinnerFood} (으)로 결정되었습니다!`;
+        }
+        if (btnRestartWorldcup) {
+            btnRestartWorldcup.focus();
         }
     } else {
         currentCandidates = [...nextRoundCandidates];
@@ -317,128 +297,135 @@ function selectFood(choice) {
     loadNextMatch();
 }
 
-// --- 직장인 맛집 제보 기능 (HTML에 전용 영역이 없어도 자동 생성하여 동작) ---
+if (btnPick1) {
+    btnPick1.addEventListener("click", () => selectFood(0));
+}
+if (btnPick2) {
+    btnPick2.addEventListener("click", () => selectFood(1));
+}
+
+if (btnWorldcup) {
+    btnWorldcup.addEventListener("click", () => {
+        startWorldcup();
+        if (worldcupSection) worldcupSection.scrollIntoView({ behavior: "smooth" });
+    });
+}
+
+if (btnRestartWorldcup) {
+    btnRestartWorldcup.addEventListener("click", () => {
+        startWorldcup();
+    });
+}
+
+if (closeWorldcup && worldcupSection) {
+    closeWorldcup.addEventListener("click", () => {
+        worldcupSection.style.display = "none";
+        if (btnWorldcup) btnWorldcup.focus();
+    });
+}
+
+if (btnPrefToWorldcup) {
+    btnPrefToWorldcup.addEventListener("click", () => {
+        startWorldcup();
+        if (worldcupSection) worldcupSection.scrollIntoView({ behavior: "smooth" });
+    });
+}
+
+if (btnWinnerToPref) {
+    btnWinnerToPref.addEventListener("click", () => {
+        openPreferenceSection();
+    });
+}
+
+// --- 직장인 맛집 제보 기능 ---
 const btnReview = document.querySelector("#btn-review");
-const eventPracticeSection = document.querySelector("#event-practice");
+const reviewSection = document.querySelector("#review-section");
+const reviewForm = document.querySelector("#review-form");
+const reviewPlaceInput = document.querySelector("#review-place");
+const reviewMenuInput = document.querySelector("#review-menu");
+const reviewFeedback = document.querySelector("#review-feedback");
+const reviewItems = document.querySelector("#review-items");
+const closeReview = document.querySelector("#close-review");
+
 const reviewList = [];
 
-function createReviewBoxIfNeeded() {
-    let box = document.querySelector("#review-section");
-    if (box || !eventPracticeSection) return box;
+function openReviewSection(prefillMenu = "") {
+    if (!reviewSection) return;
+    reviewSection.style.display = "block";
+    reviewSection.scrollIntoView({ behavior: "smooth" });
+    if (prefillMenu && reviewMenuInput) {
+        reviewMenuInput.value = `${prefillMenu} 추천! `;
+    }
+    if (reviewFeedback) reviewFeedback.textContent = "";
+    if (reviewPlaceInput) reviewPlaceInput.focus();
+}
 
-    box = document.createElement("div");
-    box.id = "review-section";
-    box.className = "preference-box";
-    box.style.display = "none";
-    box.innerHTML = `
-        <h2>⭐ 직장인 맛집 제보</h2>
-        <p>주변 숨은 맛집 이름과 추천 메뉴를 입력해 공유해보세요.</p>
-        <form id="review-form" style="display:flex; flex-direction:column; gap:10px; margin-bottom:14px;">
-            <input type="text" id="review-place" placeholder="식당 이름 (예: 효성칼국수)" style="padding:10px; border-radius:8px; border:1px solid #cbd5e1;" />
-            <input type="text" id="review-menu" placeholder="추천 메뉴 및 한줄평 (예: 바지락칼국수, 점심 회전 빠름)" style="padding:10px; border-radius:8px; border:1px solid #cbd5e1;" />
-            <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                <button type="submit" class="save-btn">맛집 제보 등록</button>
-                <button type="button" id="close-review" class="cancel-btn">접어두기</button>
-            </div>
-        </form>
-        <p id="review-feedback" style="font-weight:600;"></p>
-        <ul id="review-items" style="padding-left:18px; margin:8px 0 0;"></ul>
-    `;
+if (btnReview) {
+    btnReview.addEventListener("click", () => openReviewSection());
+}
 
-    eventPracticeSection.appendChild(box);
+if (btnWinnerToReview) {
+    btnWinnerToReview.addEventListener("click", () => {
+        openReviewSection(lastWinnerFood);
+    });
+}
 
-    const reviewForm = box.querySelector("#review-form");
-    const placeInput = box.querySelector("#review-place");
-    const menuInput = box.querySelector("#review-menu");
-    const feedbackEl = box.querySelector("#review-feedback");
-    const itemsEl = box.querySelector("#review-items");
-    const closeBtn = box.querySelector("#close-review");
+if (closeReview && reviewSection) {
+    closeReview.addEventListener("click", () => {
+        reviewSection.style.display = "none";
+        if (btnReview) btnReview.focus();
+    });
+}
 
-    reviewForm.addEventListener("submit", (e) => {
-        e.preventDefault();
-        const place = placeInput.value.trim();
-        const menu = menuInput.value.trim();
+if (reviewForm) {
+    reviewForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        if (!reviewPlaceInput || !reviewMenuInput || !reviewFeedback || !reviewItems) return;
 
-        if (!place || !menu) {
-            feedbackEl.textContent = "식당 이름과 추천 메뉴를 모두 입력해주세요.";
-            feedbackEl.style.color = "#e06b50";
-            (!place ? placeInput : menuInput).focus();
+        const place = reviewPlaceInput.value.trim();
+        const menu = reviewMenuInput.value.trim();
+
+        if (!place) {
+            reviewFeedback.textContent = "식당 이름을 입력해주세요.";
+            reviewFeedback.style.color = "#c62828";
+            reviewPlaceInput.focus();
+            return;
+        }
+        if (!menu) {
+            reviewFeedback.textContent = "추천 메뉴 및 한줄평을 입력해주세요.";
+            reviewFeedback.style.color = "#c62828";
+            reviewMenuInput.focus();
             return;
         }
 
         reviewList.unshift({ place, menu });
-        feedbackEl.textContent = `'${place}' 맛집 제보가 등록되었습니다!`;
-        feedbackEl.style.color = "#5c8a67";
+        reviewFeedback.textContent = `'${place}' 맛집 제보가 등록되었습니다!`;
+        reviewFeedback.style.color = "#2e7d32";
 
-        itemsEl.innerHTML = reviewList
+        reviewItems.innerHTML = reviewList
             .map((item) => `<li><strong>${item.place}</strong> - ${item.menu}</li>`)
             .join("");
 
-        placeInput.value = "";
-        menuInput.value = "";
-        placeInput.focus();
-    });
-
-    closeBtn.addEventListener("click", () => {
-        box.style.display = "none";
-    });
-
-    return box;
-}
-
-if (btnReview) {
-    btnReview.addEventListener("click", () => {
-        const box = createReviewBoxIfNeeded();
-        if (box) {
-            box.style.display = "block";
-            box.scrollIntoView({ behavior: "smooth" });
-            const placeInput = box.querySelector("#review-place");
-            if (placeInput) placeInput.focus();
-        }
+        reviewPlaceInput.value = "";
+        reviewMenuInput.value = "";
+        reviewPlaceInput.focus();
     });
 }
-// 첫 화면 및 결과 후속 연결 버튼 이벤트
+
+// --- 첫 화면 시작 버튼 연결 ---
 const heroStartWorldcup = document.querySelector("#hero-start-worldcup");
-if (heroStartWorldcup && worldcupSection) {
-    heroStartWorldcup.addEventListener("click", (e) => {
-        e.preventDefault();
-        worldcupSection.style.display = "block";
-        worldcupSection.scrollIntoView({ behavior: "smooth" });
+if (heroStartWorldcup) {
+    heroStartWorldcup.addEventListener("click", (event) => {
+        event.preventDefault();
         startWorldcup();
+        if (worldcupSection) worldcupSection.scrollIntoView({ behavior: "smooth" });
     });
 }
 
 const heroStartPref = document.querySelector("#hero-start-pref");
-if (heroStartPref && preferenceSection) {
-    heroStartPref.addEventListener("click", (e) => {
-        e.preventDefault();
-        preferenceSection.style.display = "block";
-        preferenceSection.scrollIntoView({ behavior: "smooth" });
-    });
-}
-
-const btnPrefToWorldcup = document.querySelector("#btn-pref-to-worldcup");
-if (btnPrefToWorldcup && worldcupSection) {
-    btnPrefToWorldcup.addEventListener("click", () => {
-        worldcupSection.style.display = "block";
-        worldcupSection.scrollIntoView({ behavior: "smooth" });
-        startWorldcup();
-    });
-}
-
-const btnWinnerToReview = document.querySelector("#btn-winner-to-review");
-if (btnWinnerToReview) {
-    btnWinnerToReview.addEventListener("click", () => {
-        const box = document.querySelector("#review-section") || createReviewBoxIfNeeded();
-        if (box) {
-            box.style.display = "block";
-            box.scrollIntoView({ behavior: "smooth" });
-            const menuInput = box.querySelector("#review-menu");
-            if (menuInput && nextRoundCandidates[0]) {
-                menuInput.value = `${nextRoundCandidates[0]} 추천! `;
-            }
-            const placeInput = box.querySelector("#review-place");
-            if (placeInput) placeInput.focus();
-        }
+if (heroStartPref) {
+    heroStartPref.addEventListener("click", (event) => {
+        event.preventDefault();
+        openPreferenceSection();
     });
 }
