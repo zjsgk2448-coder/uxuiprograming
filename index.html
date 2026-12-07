@@ -2,6 +2,7 @@
 <html lang="ko">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>오늘 뭐 먹지? - 스마트 점심 메뉴 추천</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,7 +16,7 @@
                 <h1>오늘 뭐 먹지? 🍲</h1>
                 <p>매일 반복되는 점심 메뉴 고민, 따뜻하고 확실하게 해결해 드립니다.</p>
             </div>
-            <button id="theme-toggle" type="button" class="theme-toggle-btn">🌙 테마 변경</button>
+            <button id="theme-toggle" type="button" class="theme-toggle-btn">🌙 다크모드</button>
         </div>
 
         <nav aria-label="주요 메뉴">
@@ -28,13 +29,22 @@
     </header>
 
     <main>
-        <!-- 서비스 소개 -->
+        <!-- 1. 서비스 목적과 대표 과업 시작점 -->
         <section id="about">
             <h2>서비스 소개</h2>
-            <h3>내 위치 기반 스마트 메뉴 추천</h3>
+            <h3>직장인과 학생을 위한 스마트 점심 메뉴 추천</h3>
             <img src="assets/images/서비스소개.png" alt="따뜻한 점심 식사 이미지" class="service-image">
-            <p>매일 점심 메뉴를 고르느라 고민하는 직장인과 학생 여러분의 선택 고민을 시원하게 해결해 드립니다.</p>
-            <p>메뉴 결정을 마친 후에는 주변 식당의 가격 정보까지 한눈에 확인하실 수 있습니다.</p>
+            <p>매일 점심 메뉴를 고르느라 고민하는 직장인과 학생 여러분의 선택 고민을 빠르게 해결해 드립니다.</p>
+            <p>취향을 설정하거나 토너먼트 월드컵을 통해 오늘 먹을 점심 메뉴를 결정하고, 다음 행동까지 바로 이어갈 수 있습니다.</p>
+
+            <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 20px;">
+                <a href="#event-practice" id="hero-start-worldcup" class="save-btn" style="text-decoration: none; display: inline-block; margin-top: 0;">
+                    🎮 점심 메뉴 월드컵 시작하기 →
+                </a>
+                <a href="#event-practice" id="hero-start-pref" class="cancel-btn" style="text-decoration: none; display: inline-block;">
+                    🍽️ 맞춤 취향 먼저 설정하기
+                </a>
+            </div>
         </section>
         
         <!-- 주요 기능 -->
@@ -43,15 +53,15 @@
             <ul class="features-list">
                 <li class="feature-card">
                     <h3>단계별 메뉴 추천</h3>
-                    <p>원하는 메뉴 스타일을 선택하고 반복해서 추천받습니다.</p>
+                    <p>원하는 메뉴 스타일을 선택하고 토너먼트로 오늘의 점심을 추천받습니다.</p>
                 </li>
                 <li class="feature-card">
                     <h3>개인 취향 메뉴 추천</h3>
-                    <p>당신의 과거 식사 이력을 바탕으로 취향에 맞춘 메뉴를 추천합니다.</p>
+                    <p>선호하는 음식 카테고리와 매운맛 단계를 반영해 맞춤 메뉴를 구성합니다.</p>
                 </li>
                 <li class="feature-card">
-                    <h3>영양 정보 제공</h3>
-                    <p>추천 메뉴에 대한 칼로리 및 영양 정보를 제공하여 건강한 식사를 돕습니다.</p>
+                    <h3>직장인 맛집 제보</h3>
+                    <p>회사·학교 주변의 숨은 맛집을 제보하고 동료들과 함께 공유합니다.</p>
                 </li>
             </ul>
         </section>
@@ -61,45 +71,45 @@
             <h2>이용 방법</h2>
             <ol class="steps-list">
                 <li>
-                    <strong>위치 및 취향 설정</strong>
-                    <p>현재 계신 위치와 선호하는 음식 스타일을 간단히 설정합니다.</p>
+                    <strong>취향 설정 또는 월드컵 시작</strong>
+                    <p>선호 음식 스타일을 먼저 설정하거나 바로 점심 메뉴 월드컵을 시작합니다.</p>
                 </li>
                 <li>
-                    <strong>맞춤 메뉴 추천받기</strong>
-                    <p>매일 반복되는 고민을 끝내줄 단계별 맞춤 메뉴를 제안받습니다.</p>
+                    <strong>맞춤 메뉴 토너먼트 선택</strong>
+                    <p>8강부터 결승까지 두 가지 메뉴 중 지금 끌리는 메뉴를 선택합니다.</p>
                 </li>
                 <li>
-                    <strong>메뉴 최종 결정</strong>
-                    <p>마음에 드는 메뉴를 확정하고 주변 식당과 가격 정보를 확인합니다.</p>
+                    <strong>오늘의 점심 메뉴 최종 확인</strong>
+                    <p>우승 메뉴 결과를 확인하고 다시 고르거나 취향 설정·맛집 제보로 이동합니다.</p>
                 </li>
                 <li>
-                    <strong>식사 후기 남기기</strong>
-                    <p>맛있게 식사한 후 리뷰를 남겨 나만의 추천 정확도를 높입니다.</p>
+                    <strong>소식 구독 및 맛집 공유</strong>
+                    <p>이메일로 추천 소식을 받아보거나 주변 맛집 제보를 등록합니다.</p>
                 </li>
             </ol>
         </section>
 
-        <!-- 서비스 체험하기 -->
+        <!-- 2. 대표 과업 및 서비스 체험하기 -->
         <section id="event-practice">
             <h2>서비스 체험하기</h2>
 
             <div class="event-grid">
                 <article class="event-card">
                     <h3>🍽️ 맞춤 취향 설정</h3>
-                    <p>한식, 일식, 중식 중 선호하는 스타일을 등록하고 맞춤 추천을 받아보세요.</p>
-                    <button id="btn-preference" type="button">취향 설정하기</button>
+                    <p>한식, 일식, 중식, 양식 중 선호하는 스타일과 매운맛을 등록해 월드컵 후보에 반영해보세요.</p>
+                    <button id="btn-preference" type="button" class="save-btn">취향 설정하기</button>
                 </article>
 
                 <article class="event-card">
                     <h3>🎮 점심 메뉴 월드컵</h3>
-                    <p>뭐 먹지? 도저히 안 떠오를 때! 토너먼트 형식으로 오늘 점심을 골라보세요.</p>
-                    <button id="btn-worldcup" type="button">월드컵 시작하기</button>
+                    <p>뭐 먹지? 도저히 안 떠오를 때! 8강 토너먼트 형식으로 오늘 점심을 골라보세요.</p>
+                    <button id="btn-worldcup" type="button" class="save-btn">월드컵 시작하기</button>
                 </article>
 
                 <article class="event-card">
                     <h3>⭐ 직장인 맛집 제보</h3>
                     <p>우리 회사 근처 나만 알고 있는 숨은 맛집을 제보하고 동료들과 공유해보세요.</p>
-                    <button id="btn-review" type="button">맛집 제보하기</button>
+                    <button id="btn-review" type="button" class="save-btn">맛집 제보하기</button>
                 </article>
             </div>
 
@@ -123,7 +133,7 @@
                         <label for="spicy-level"><strong>매운맛 선호도</strong></label>
                         <select id="spicy-level">
                             <option value="순한맛">순한맛 (안 매운 음식)</option>
-                            <option value="보통맛">보통맛 (신라면 정도)</option>
+                            <option value="보통맛" selected>보통맛 (신라면 정도)</option>
                             <option value="매운맛">매운맛 (화끈하게 매운 음식)</option>
                         </select>
                     </div>
@@ -134,44 +144,67 @@
                 <div id="preference-result" class="preference-result" style="display: none;">
                     <h3>✨ 현재 저장된 나의 취향</h3>
                     <p id="result-text"></p>
-                    <button type="button" id="btn-edit-pref" class="edit-btn">다시 수정하기</button>
+                    <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px;">
+                        <button type="button" id="btn-edit-pref" class="edit-btn" style="margin-top: 0;">다시 수정하기</button>
+                        <button type="button" id="btn-pref-to-worldcup" class="save-btn" style="margin-top: 0;">이 취향으로 월드컵 시작하기</button>
+                    </div>
                 </div>
             </div>
             
             <!-- 점심 메뉴 월드컵 영역 -->
             <div id="worldcup-section" class="preference-box" style="display: none;">
                 <h2>🎮 점심 메뉴 월드컵</h2>
-                <p id="worldcup-round-title" style="font-weight: bold; color: #e06b50;">이상형 월드컵 (8강)</p>
+                <p id="worldcup-round-title" style="font-weight: bold; color: #e06b50;">점심 메뉴 월드컵 (8강)</p>
                 
                 <div id="worldcup-arena" class="worldcup-arena">
                     <div class="food-card" onclick="selectFood(0)">
                         <h3 id="food-name-1">메뉴 1</h3>
-                        <button type="button">이거 먹을래요!</button>
+                        <button type="button" class="save-btn">이거 먹을래요!</button>
                     </div>
                     <div class="vs-badge">VS</div>
                     <div class="food-card" onclick="selectFood(1)">
                         <h3 id="food-name-2">메뉴 2</h3>
-                        <button type="button">이거 먹을래요!</button>
+                        <button type="button" class="save-btn">이거 먹을래요!</button>
                     </div>
                 </div>
 
                 <div id="worldcup-result" class="preference-result" style="display: none;">
                     <h3>🎉 오늘의 최종 우승 메뉴!</h3>
                     <p id="winner-text" style="font-size: 26px; font-weight: bold; color: #e06b50; margin: 16px 0;"></p>
-                    <button type="button" id="btn-restart-worldcup" class="save-btn">처음부터 다시하기</button>
+                    <p>마음에 드셨다면 맛집을 제보하거나, 다시 추천받아 보세요.</p>
+                    <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                        <button type="button" id="btn-restart-worldcup" class="save-btn" style="margin-top: 0;">처음부터 다시하기</button>
+                        <button type="button" id="btn-winner-to-review" class="edit-btn" style="margin-top: 0;">이 메뉴 맛집 제보하기</button>
+                    </div>
                 </div>
                 
                 <button type="button" id="close-worldcup" class="cancel-btn" style="margin-top: 24px;">접어두기</button>
+            </div>
+
+            <!-- 직장인 맛집 제보 영역 -->
+            <div id="review-section" class="preference-box" style="display: none;">
+                <h2>⭐ 직장인 맛집 제보</h2>
+                <p>주변 숨은 맛집 이름과 추천 메뉴를 입력해 공유해보세요.</p>
+                <form id="review-form" style="display: flex; flex-direction: column; align-items: stretch; gap: 10px; margin-bottom: 14px;">
+                    <input type="text" id="review-place" placeholder="식당 이름 (예: 효성칼국수)">
+                    <input type="text" id="review-menu" placeholder="추천 메뉴 및 한줄평 (예: 바지락칼국수, 점심 회전 빠름)">
+                    <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                        <button type="submit" class="save-btn" style="margin-top: 0;">맛집 제보 등록</button>
+                        <button type="button" id="close-review" class="cancel-btn">접어두기</button>
+                    </div>
+                </form>
+                <p id="review-feedback" aria-live="polite" style="font-weight: 600;"></p>
+                <ul id="review-items" style="padding-left: 18px; margin: 8px 0 0;"></ul>
             </div>
         </section>
 
         <!-- 서비스 소식 받기 -->
         <section id="subscribe" class="subscribe-card">
             <h2>서비스 소식 받기</h2>
-            <form id="subscribe-form">
+            <form id="subscribe-form" novalidate>
                 <label for="email">이메일</label>
                 <input type="email" id="email" name="email" placeholder="예) id@company.com">
-                <button id="subscribe-button" type="submit">서비스 소식 신청하기</button>
+                <button id="subscribe-button" type="submit" class="save-btn" style="margin-top: 0;">서비스 소식 신청하기</button>
             </form>
             <p id="subscribe-message" aria-live="polite">
                 이메일을 입력한 뒤 신청해주세요.

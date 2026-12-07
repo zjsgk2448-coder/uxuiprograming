@@ -55,11 +55,21 @@ footer {
     padding-right: 24px;
 }
 
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    margin-top: 12px;
+}
+
 nav a {
     color: #5b5870;
     font-weight: 700;
     text-decoration: none;
-    margin-right: 16px;
+}
+
+nav a:hover {
+    color: #e06b50;
 }
 
 h1 {
@@ -67,6 +77,7 @@ h1 {
     font-weight: 800;
     line-height: 1.2;
     letter-spacing: -0.02em;
+    margin: 0 0 12px;
 }
 
 h2 {
@@ -91,7 +102,7 @@ p {
     max-width: 100%;
     height: auto;
     border-radius: 15px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
     margin-top: 24px;
     margin-bottom: 24px;
 }
@@ -195,7 +206,12 @@ p {
 .worldcup-box h2 {
     color: #e06b50;
     font-size: 26px;
+    margin-top: 0;
     margin-bottom: 8px;
+}
+
+#preference-form {
+    display: block;
 }
 
 .pref-group {
@@ -218,7 +234,7 @@ p {
     font-weight: normal;
     display: inline-flex;
     align-items: center;
-    gap: 4px;
+    gap: 6px;
     cursor: pointer;
 }
 
@@ -299,11 +315,12 @@ p {
     border-radius: 12px;
     padding: 24px;
     cursor: pointer;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
     transition: transform 0.2s, border-color 0.2s, background-color 0.3s;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    text-align: center;
 }
 
 .worldcup-arena .food-card:hover {
@@ -341,7 +358,7 @@ p {
     transition: background-color 0.3s, border-color 0.3s;
 }
 
-form {
+#subscribe-form {
     display: flex;
     align-items: center;
     gap: 12px;
@@ -349,7 +366,7 @@ form {
 
 input {
     flex: 1;
-    min-width: 0; 
+    min-width: 0;
     padding: 12px 16px;
     border: 1px solid #f2ded5;
     border-radius: 10px;
@@ -358,6 +375,19 @@ input {
     background-color: #fff;
     color: #4a3b32;
     transition: background-color 0.3s, border-color 0.3s;
+}
+
+input[type="checkbox"] {
+    flex: 0 0 auto;
+    width: 18px;
+    height: 18px;
+    padding: 0;
+}
+
+input:focus,
+select:focus {
+    outline: 2px solid #e06b50;
+    outline-offset: 1px;
 }
 
 #subscribe-message {
@@ -386,11 +416,12 @@ body.dark-theme {
     color: #f4f4f5;
 }
 
-body.dark-theme h1, 
-body.dark-theme h3, 
+body.dark-theme h1,
+body.dark-theme h3,
 body.dark-theme .event-card h3,
 body.dark-theme .pref-group label,
-body.dark-theme .checkbox-group label {
+body.dark-theme .checkbox-group label,
+body.dark-theme .steps-list li strong {
     color: #f4f4f5;
 }
 
@@ -398,10 +429,14 @@ body.dark-theme h2 {
     color: #ff8b71;
 }
 
-body.dark-theme p, 
-body.dark-theme nav a, 
+body.dark-theme p,
+body.dark-theme nav a,
 body.dark-theme #subscribe-message {
     color: #a1a1aa;
+}
+
+body.dark-theme nav a:hover {
+    color: #ff8b71;
 }
 
 body.dark-theme .feature-card,
@@ -445,33 +480,65 @@ body.dark-theme .cancel-btn:hover {
     background-color: #3f3f46;
 }
 
+body.dark-theme #subscribe-message.is-success {
+    background-color: rgba(46, 125, 50, 0.25);
+    color: #86efac;
+}
+
 @media (max-width: 768px) {
     body {
         font-size: 16px;
     }
+
+    header,
+    main,
+    footer {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
     h1 {
-        font-size: 36px;
+        font-size: 34px;
     }
+
     h2 {
-        font-size: 28px;
+        font-size: 26px;
     }
+
     .header-top {
         flex-direction: column;
         gap: 16px;
     }
+
     .theme-toggle-btn {
         width: 100%;
         padding: 12px;
     }
+
     .features-list,
-    .event-grid {
+    .event-grid,
+    .worldcup-arena {
         flex-direction: column;
         gap: 16px;
     }
-    form {
-        flex-direction: column;
-        gap: 8px;
+
+    .worldcup-arena .food-card {
+        max-width: 100%;
+        width: 100%;
     }
+
+    .preference-box,
+    .worldcup-box,
+    .subscribe-card {
+        padding: 20px 16px;
+    }
+
+    #subscribe-form {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+
     input {
         width: 100%;
     }
